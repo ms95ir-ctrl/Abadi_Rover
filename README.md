@@ -1,6 +1,6 @@
 # Abadi Rover
 
-A tracked robot rover with a "head" — pan/tilt neck, two animated eye displays and a camera — driven by a Bluetooth gamepad and built around an **Arduino UNO Q** (microcontroller plus Linux side on one board). The long-term goal is a small AI robot with a local language model on board.
+A tracked robot rover with a "head" — pan/tilt neck, two animated eye displays and a camera — driven by a Bluetooth gamepad and built around an **Arduino UNO Q** (microcontroller plus Linux side on one board). Its "brain" is an Arabic voice assistant that runs entirely on board, with no cloud: speech recognition, a language model and a speaking voice, each fine-tuned for Iraqi Arabic.
 
 ![Wiring map](docs/wiring-map.png)
 
@@ -12,7 +12,8 @@ A tracked robot rover with a "head" — pan/tilt neck, two animated eye displays
 | Power design (4 isolated rails, star ground, key-switch kill) | Built, bench-tested (5 of 6 power tests passed; servo-rail test is part of the neck stage) |
 | Gamepad (Bluetooth) | Paired; input read-out test in progress |
 | Drive, neck, kill switch, eye displays | Next, in staged order (see [plan.md](plan.md)) |
-| Raspberry Pi (8 GB) running a lightweight local LLM for on-board AI functions | In development — hardware not yet integrated |
+| Brain: offline Arabic voice assistant on an Orange Pi 4 Pro (speech recognition, language model and voice, all fine-tuned for Iraqi Arabic) | Working on the bench; not yet connected to the rover body |
+| Detachable head (CAD-designed, 3D-printed) holding the brain, a 5" touch screen, battery and speaker; docks with magnets and a magnetic connector | Designed; prototype prints in progress |
 | Custom carrier PCB replacing the hand-soldered wiring | Ordered |
 
 ## Hardware
@@ -29,6 +30,16 @@ A tracked robot rover with a "head" — pan/tilt neck, two animated eye displays
 | HC-SR04 ultrasonic sensor | Obstacle stop (pins reserved) |
 | 20,000 mAh 45 W USB-C PD power bank, USB hub, buck/boost converters | Single-battery power system |
 | USB webcam | Camera (later phase) |
+
+## The brain: local AI
+
+Everything runs on the head's own board, offline, so no voice or text leaves the robot.
+
+- **Speech recognition:** an open multilingual model, fine-tuned on real and synthetic Iraqi Arabic speech.
+- **Language model:** a small open model, fine-tuned to answer in Iraqi dialect while keeping its general knowledge.
+- **Voice:** a text-to-speech voice trained for the robot, with custom pronunciation rules for Iraqi letters.
+
+The models were trained on rented cloud GPUs; only the finished models run on the robot. The point of the project is learning to fine-tune and run AI models locally on small hardware.
 
 ## Design
 
@@ -52,7 +63,7 @@ A tracked robot rover with a "head" — pan/tilt neck, two animated eye displays
 
 1. **Phase 1 – Body:** power, gamepad, drive, neck servos, combined app with kill switch. *(in progress)*
 2. **Phase 2 – Face:** both SPI screens showing blinking eyes.
-3. **Phase 3 – Brain:** camera and audio, plus an on-board Raspberry Pi (8 GB) running a small local LLM for AI functions, with the UNO Q keeping the real-time control loop. The custom carrier PCB (ordered) replaces the hand-wiring.
+3. **Phase 3 – Brain:** the detachable head with the Orange Pi 4 Pro and the offline voice assistant docks onto the rover; spoken commands reach the UNO Q, which keeps the real-time control loop. Camera after that. The custom carrier PCB (ordered) replaces the hand-wiring.
 
 ## Notes
 
